@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life Navigation • Simplified</title>
+    <meta name="description" content="A simplified, topics‑first Life Navigation site with embedded tools and concise guides." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+            colors: {
+              brand: { 50:'#eef9ff',100:'#d9f1ff',200:'#b9e6ff',300:'#88d7ff',400:'#44c0ff',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49' }
+            },
+            boxShadow: { glow: '0 0 0 3px rgba(14,165,233,0.25)' }
+          }
+        },
+        darkMode: 'class'
+      };
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      :focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration:0.001ms!important; animation-iteration-count:1!important; transition-duration:0.001ms!important; scroll-behavior:auto!important; }
+      }
+    </style>
+    <script>
+      // Theme
+      const themeStorageKey = 'ln-theme';
+      const getPreferredTheme = () => {
+        const t = localStorage.getItem(themeStorageKey);
+        if (t === 'light' || t === 'dark') return t;
+        return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+      const applyTheme = (t) => {
+        document.documentElement.classList.toggle('dark', t==='dark');
+        document.getElementById('theme-toggle')?.setAttribute('aria-pressed', t==='dark');
+      };
+      document.documentElement.classList.toggle('dark', getPreferredTheme()==='dark');
+      window.addEventListener('DOMContentLoaded', () => applyTheme(getPreferredTheme()));
+    </script>
+  </head>
+  <body class="h-full bg-gradient-to-b from-slate-50 to-white text-slate-900 dark:from-slate-950 dark:to-slate-900 dark:text-slate-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 bg-white dark:bg-slate-800 px-3 py-2 rounded-md shadow shadow-glow">Skip to content</a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-slate-900/60 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/60 dark:border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="nav-toggle" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open navigation" aria-expanded="false">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <a href="#" class="flex items-center gap-2 font-semibold whitespace-nowrap">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-400 to-brand-600 text-white shadow">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 14.93V20a8 8 0 1 1 5.657-2.343l-1.415-1.414A6 6 0 1 0 13 16.93z"/></svg>
+              </span>
+              Life Navigation
+            </a>
+          </div>
+
+          <div class="flex-1 hidden md:block max-w-xl">
+            <label class="relative block">
+              <span class="sr-only">Search topics</span>
+              <input id="global-search" type="search" placeholder="Search topics & guides…" class="w-full rounded-xl border border-slate-200 bg-white/70 dark:bg-slate-800/70 dark:border-slate-700 px-4 py-2.5 pl-11 shadow-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent"/>
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="theme-toggle" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:shadow-glow" aria-pressed="false" aria-label="Toggle dark mode">
+              <svg class="dark:hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.79 1.8-1.79zM1 13h3v-2H1v2zm10 10h2v-3h-2v3zm9-10v-2h-3v2h3zm-3.17 7.16l1.79 1.79 1.79-1.79-1.79-1.79-1.79 1.79zM12 7a5 5 0 100 10 5 5 0 000-10zm0-6h-1v3h2V1h-1zm6.24 3.05l1.79-1.79L18.2.43l-1.79 1.79 1.83 1.83z"/></svg>
+              <svg class="hidden dark:block" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.64 13a9 9 0 11-10.73-10.73A7 7 0 1021.64 13z"/></svg>
+              <span class="hidden sm:inline">Theme</span>
+            </button>
+            <a href="#topics" class="inline-flex items-center gap-2 rounded-xl bg-brand-600 text-white px-3 py-2 text-sm font-semibold hover:bg-brand-700 focus-visible:shadow-glow">Topics</a>
+          </div>
+        </div>
+
+        <!-- Mobile nav -->
+        <nav id="mobile-nav" class="md:hidden hidden pb-3" aria-label="Primary">
+          <ul class="grid gap-1">
+            <li><a href="#topics" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Topics</a></li>
+            <li><a href="#onboarding" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Quick setup</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute -top-48 left-1/2 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand-400/30 to-brand-600/20 blur-3xl"></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid items-center gap-8 lg:grid-cols-2">
+          <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">Navigate big life decisions with clarity.</h1>
+            <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">A single Topics hub with embedded tools and concise guides—less clicking, more answers.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#topics" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 font-medium shadow hover:opacity-90 focus-visible:shadow-glow">Browse Topics</a>
+              <a href="#onboarding" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-2.5 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:shadow-glow">Quick setup</a>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 shadow-xl backdrop-blur p-4">
+              <div class="rounded-xl bg-gradient-to-br from-slate-50 to-white dark:from-slate-800 dark:to-slate-900 p-4">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-semibold">Your Next Actions</div>
+                  <span class="text-xs text-slate-500">Demo</span>
+                </div>
+                <ul class="mt-3 divide-y divide-slate-200 dark:divide-slate-800">
+                  <li class="py-3 flex items-start gap-3">
+                    <span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">1</span>
+                    <div class="min-w-0">
+                      <p class="font-medium">Check your emergency fund</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300">Use the tool inside the Emergency Fund topic.</p>
+                    </div>
+                  </li>
+                  <li class="py-3 flex items-start gap-3">
+                    <span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">2</span>
+                    <div class="min-w-0">
+                      <p class="font-medium">Compare rent vs. buy</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300">Open the Rent vs. Buy topic for a quick estimate.</p>
+                    </div>
+                  </li>
+                  <li class="py-3 flex items-start gap-3">
+                    <span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200">✓</span>
+                    <div class="min-w-0">
+                      <p class="font-medium">Review insurance basics</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300">Guides live under Health Coverage.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="main" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16 pb-24">
+      <!-- Quick setup -->
+      <section id="onboarding" class="scroll-mt-24">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <h2 class="text-xl font-semibold">Quick setup</h2>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Answer three questions to tailor suggestions, timelines, and tools.</p>
+            </div>
+            <div class="flex gap-2">
+              <button data-onb-step="1" class="onb-btn rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Profile</button>
+              <button data-onb-step="2" class="onb-btn rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-2 font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Goals</button>
+              <button data-onb-step="3" class="onb-btn rounded-xl bg-brand-600 text-white px-4 py-2 font-medium hover:bg-brand-700">Finish</button>
+            </div>
+          </div>
+          <div id="onb-panel" class="mt-4 text-sm text-slate-700 dark:text-slate-200">Select a step to begin.</div>
+        </div>
+      </section>
+
+      <!-- Unified TOPICS (with embedded tools & guide breakouts) -->
+      <section id="topics" class="scroll-mt-24">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">Topics</h2>
+            <p class="text-slate-600 dark:text-slate-300">Each topic expands to reveal quick tools and concise guides.</p>
+          </div>
+        </div>
+
+        <div id="topics-grid" class="mt-6 grid gap-4 grid-cols-1">
+          <!-- Topic: Emergency Fund -->
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5 open" data-title="Emergency Fund">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Emergency Fund</h3><span class="text-xs text-brand-700 dark:text-brand-300">Tool + Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">How much to hold, where to park it, and when to use it.</p>
+            <div class="mt-4 grid gap-4">
+              <!-- Embedded tool -->
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Calculator</h4>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                  <label class="block text-sm">Monthly essential expenses ($)
+                    <input id="ef-expenses" type="number" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="e.g., 2500"/>
+                  </label>
+                  <label class="block text-sm">Target months
+                    <input id="ef-months" type="number" value="3" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent"/>
+                  </label>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <button id="ef-calc" class="rounded-xl bg-brand-600 text-white px-4 py-2 text-sm font-medium hover:bg-brand-700 focus-visible:shadow-glow">Calculate</button>
+                  <output id="ef-output" class="text-sm">—</output>
+                </div>
+              </div>
+              <!-- Mini guide bullets -->
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Quick guide</h4>
+                <ul class="mt-2 list-disc pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+                  <li>Target <strong>3–6 months</strong> of essential expenses.</li>
+                  <li>Keep in a <strong>high‑yield savings</strong>; avoid market risk.</li>
+                  <li>Replenish after use; automate monthly contributions.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- Topic: Rent vs. Buy -->
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Rent vs Buy">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Rent vs. Buy</h3><span class="text-xs text-brand-700 dark:text-brand-300">Tool + Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">A rough break‑even horizon using price, rate, down payment, and rent.</p>
+            <div class="mt-4 grid gap-4">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Break‑even estimator</h4>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                  <label class="block text-sm">Monthly rent ($)
+                    <input id="rb-rent" type="number" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="e.g., 2200"/>
+                  </label>
+                  <label class="block text-sm">Home price ($)
+                    <input id="rb-price" type="number" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="e.g., 420000"/>
+                  </label>
+                  <label class="block text-sm">Mortgage rate (%)
+                    <input id="rb-rate" type="number" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="e.g., 6.5"/>
+                  </label>
+                  <label class="block text-sm">Down payment (%)
+                    <input id="rb-down" type="number" inputmode="decimal" value="20" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 px-3 py-2 focus:ring-2 focus:ring-brand-400 focus:border-transparent"/>
+                  </label>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <button id="rb-calc" class="rounded-xl bg-brand-600 text-white px-4 py-2 text-sm font-medium hover:bg-brand-700 focus-visible:shadow-glow">Estimate</button>
+                  <output id="rb-output" class="text-sm">—</output>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">Simplified; excludes taxes, insurance, and maintenance for brevity.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">What to watch</h4>
+                <ul class="mt-2 list-disc pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+                  <li>Total monthly cost (mortgage, taxes, HOA/insurance, upkeep) vs rent.</li>
+                  <li>Time horizon (>5–7 years often favors buying).</li>
+                  <li>Emergency buffer remains intact after down payment.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- Topic: Health Coverage -->
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Health Coverage">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Health Coverage</h3><span class="text-xs">Guides</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Understand deductibles, out‑of‑pocket max, and plan types at a glance.</p>
+            <div class="mt-4 grid gap-4">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Plan basics</h4>
+                <ul class="mt-2 list-disc pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+                  <li>Deductible: what you pay before insurance pays.</li>
+                  <li>OOP Max: your yearly cost ceiling—after this, insurer pays 100%.</li>
+                  <li>HMO vs PPO vs HDHP: trade access vs premiums and HSA eligibility.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- Topic: Life Skills (Negotiation & Habits) -->
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Negotiation Habits Life Skills">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Life Skills</h3><span class="text-xs">Guides</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tactical negotiation and habit design—quick, usable takeaways.</p>
+            <div class="mt-4 grid gap-4">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Negotiation basics (inspired by Chris Voss)</h4>
+                <ul class="mt-2 list-disc pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+                  <li>Mirror and label feelings to build rapport.</li>
+                  <li>Use calibrated questions: “What’s the biggest blocker?”</li>
+                  <li>“No” can be progress; it clarifies boundaries.</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <h4 class="font-medium">Habit loops (inspired by Atomic Habits)</h4>
+                <ul class="mt-2 list-disc pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+                  <li>Make it obvious, attractive, easy, and satisfying.</li>
+                  <li>Stack a new habit onto an existing routine.</li>
+                  <li>Design your environment to remove friction.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Self-care">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Self-care</h3><span class="text-xs text-brand-700 dark:text-brand-300">Markdown Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Creating Routines</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Regular “check-ins” (journaling, meditation, therapy) keep stress from turning into chronic problems.</li><li>Map where you want to live, work, travel and who you want beside you; break it into 3- and 1-year chunks and course-correct every birthday.</li><li>The same mindset that wins in battle — clarity, accountability, discipline — also wins in everyday situations. #CreatingRoutines #HelpfulRoutines</li><li>Complex plans break down under pressure; simple ones guide action when chaos hits. #CreatingRoutines #HelpfulRoutines</li><li>Multitasking in chaos leads to failure; prioritization brings clarity. #CreatingRoutines #HelpfulRoutines</li><li>Identify risks, contingencies, and fallback options before action. #CreatingRoutines #HelpfulRoutines</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Regular “check-ins” (journaling, meditation, therapy) keep stress from turning into chronic problems.
+- Map where you want to live, work, travel and who you want beside you; break it into 3- and 1-year chunks and course-correct every birthday.
+- The same mindset that wins in battle — clarity, accountability, discipline — also wins in everyday situations. #CreatingRoutines #HelpfulRoutines
+- Complex plans break down under pressure; simple ones guide action when chaos hits. #CreatingRoutines #HelpfulRoutines
+- Multitasking in chaos leads to failure; prioritization brings clarity. #CreatingRoutines #HelpfulRoutines
+- Identify risks, contingencies, and fallback options before action. #CreatingRoutines #HelpfulRoutines
+- Small, reversible decisions maintain adaptability. #CreatingRoutines #HelpfulRoutines 
+- Consistent standards liberate creativity and initiative within boundaries. #CreatingRoutines #HelpfulRoutines 
+- Extreme ownership must become culture, not a slogan. #CreatingRoutines #HelpfulRoutines 
+- Focus less on lofty goals and more on _systems_—the repeatable processes that naturally deliver outcomes. #CreatingRoutines #HelpfulRoutines 
+- Habits magnify their impact as they repeat; neglect compounds too, so small errors also matter. #CreatingRoutines #HelpfulRoutines 
+- Each repetition of a behavior casts a “vote” for the kind of person you wish to become; identities form through evidence, not affirmation alone. #CreatingRoutines #EffectiveSelfTalk 
+- Understanding each stage allows intentional redesign—strengthen positive loops, weaken destructive ones. #HelpfulRoutines #CreatingRoutines 
+- Identify your current cues using a habit audit to see what truly drives your actions. #CreatingRoutines #HelpfulRoutines 
+- Implementation intentions (“I will [behavior] at [time] in [place]”) turn ideas into concrete triggers. #CreatingRoutines #HelpfulRoutines 
+- Rearrange surroundings to make healthy or productive choices friction-free. #CreatingRoutines #HelpfulRoutines 
+- Avoiding triggers conserves willpower for higher-value tasks. #SelfCare #CreatingRoutines 
+- Pair necessary actions with enjoyable ones (listen to music only while cleaning). #HelpfulRoutines #CreatingRoutines 
+- Evaluate relationships that undermine change; supportive environments sustain progress. #SelfCare #CreatingRoutines 
+- Break big actions into smaller steps to lower mental barriers. #CreatingRoutines #HelpfulRoutines 
+- Establish the habit first, then optimize it later. Consistency beats intensity; mastery is built from repetition. #CreatingRoutines #HelpfulRoutines 
+- Prepare environments so frictionless paths align with your goals. #CreatingRoutines #MealPlanningAndGroceryShopping 
+- Reduce any habit to a two-minute entry point (“read one page,” “lace shoes”). #HelpfulRoutines #CreatingRoutines
+- Pre-commit to actions through scheduling or accountability. #CreatingRoutines #HelpfulRoutines 
+- Visual tracking (streak charts, journals) provides tangible proof of progress. #CreatingRoutines #HelpfulRoutines 
+- Track habits daily; data turns discipline into a game. #CreatingRoutines #HelpfulRoutines 
+- Practice intensively where aptitude meets enthusiasm—the “zone of potential.” #CreatingRoutines #HelpfulRoutines 
+- Incremental difficulty keeps the brain rewarded for learning. #CreatingRoutines #Career 
+- Regularly audit routines to ensure they still align with your goals. #CreatingRoutines #HelpfulRoutines 
+- Continuous improvement compounds just like habits themselves. #SelfCare #CreatingRoutines 
+- The goal is calm awareness, not control. #CreatingRoutines #SelfCare 
+- Relaxed focus beats tense effort. #CreatingRoutines 
+- Neutral observation creates learning space. #CreatingRoutines 
+- Notice sensory feedback — feel, sound, rhythm. #CreatingRoutines 
+- Replace “try harder” with “notice more.” #CreatingRoutines 
+- Build gentle, sustainable focus routines. #CreatingRoutines #HelpfulRoutines 
+- Keep refining attention and balance. #CreatingRoutines 
+- A growth mindset transforms errors into opportunities. #SelfCare #CreatingRoutines 
+- Progress relies on feedback loops and reflection. #CreatingRoutines 
+- Fixed mindset avoids challenge; growth mindset seeks it. #SelfCare #CreatingRoutines 
+- Test, learn, adapt — small iterative steps yield breakthroughs. #HelpfulRoutines #CreatingRoutines 
+- The British cycling team transformed performance through marginal gains. #CreatingRoutines #HelpfulRoutines 
+- Build feedback systems that surface small errors early. #CreatingRoutines #HelpfulRoutines 
+- Feedback loops accelerate mastery. #CreatingRoutines 
+- Keep a personal log of failures and lessons learned. #CreatingRoutines #HelpfulRoutines 
+- Reflection turns pain into wisdom. #CreatingRoutines #HelpfulRoutines 
+- Mental clutter drains focus. Capture everything externally. #SelfCare #CreatingRoutines 
+- GTD provides a flexible framework for all commitments. #CreatingRoutines 
+- Break complexity into simple, actionable steps. #CreatingRoutines #Career 
+- Capture everything that has your attention — physical, digital, mental. Use inboxes (physical or digital) to empty your head. #CreatingRoutines Clarify later; just collect now. #HelpfulRoutines Reduces stress by acknowledging commitments. #SelfCare 
+- Use defined lists: Next Actions, Projects, Waiting For, Someday/Maybe. #CreatingRoutines 
+- Choose what to do next based on **context, time, energy, and priority.**   Context-aware action lists increase efficiency. #CreatingRoutines #Career
+- Capture ideas instantly so your mind stays clear. #CreatingRoutines 
+- Habitual capture builds clarity and trust. #CreatingRoutines #HelpfulRoutines 
+- Mastery = calm control + creative engagement. #SelfCare #CreatingRoutines 
+- Stop competing in overcrowded markets (“red oceans”); create “blue oceans” of untapped opportunity through innovation and value creation.  Blue oceans exist in business, art, social impact, and personal growth. #SelfCare #CreatingRoutines 
+- Focus on building competence first; fulfillment will follow. #CreatingRoutines #HelpfulRoutines 
+- Start by asking, “What skills could I get so good at that people value them deeply?” #CreatingRoutines #HelpfulRoutines 
+- Build mastery through focus, feedback, and deliberate practice. #CreatingRoutines #HelpfulRoutines 
+- Comfort ≠ growth. Seek feedback that challenges you. #CreatingRoutines #HelpfulRoutines 
+- Periodically reflect and realign goals. #CreatingRoutines #HelpfulRoutines 
+- Mastery takes time — the joy comes from progress. #CreatingRoutines #HelpfulRoutines 
+- Curiosity is the first step to courage. #SelfCare #CreatingRoutines 
+- Success = doing what others won’t, for longer. #HelpfulRoutines #CreatingRoutines 
+- Track results — measure what matters. #CreatingRoutines #HelpfulRoutines 
+- Talent is nothing without discipline. #CreatingRoutines #HelpfulRoutines 
+- The process itself — not the goal — transforms you.  Growth happens through motion, not arrival. #SelfCare #CreatingRoutines
+- Behavioral design > willpower — shape environments to make better decisions. #CreatingRoutines #HelpfulRoutines 
+- We overestimate future discipline and underestimate present temptation. Commitment devices (automatic savings, deadlines) counter procrastination. #CreatingRoutines #HelpfulRoutines
+- Strategic elimination increases happiness and efficiency. #CreatingRoutines #Career 
+- Transparency and small accountability rituals keep integrity high. #CreatingRoutines #HelpfulRoutines 
+- Change the environment, not just the mindset. #CreatingRoutines #HelpfulRoutines 
+- Ethical slips cascade through self-perception (“I’m the kind of person who…”). #CreatingRoutines #HelpfulRoutines 
+- Ego depletion — mental fatigue — makes us more likely to cheat, lie, or cut corners.   Fatigue, hunger, or stress reduce ethical awareness. #CreatingRoutines #HelpfulRoutinesRest, nutrition, and mindfulness protect integrity. #MealPlanningAndGroceryShopping #Cooking #SelfCare 
+- We deceive ourselves first — believing our own lies maintains comfort and identity.  Self-deception protects ego but damages growth. #SelfCare #EmotionalSelfRegulation Awareness and reflection uncover hidden dishonesty. #CreatingRoutines #HelpfulRoutinesHonest self-assessment strengthens credibility and trust. #Career #Relationships 
+- Meaning transforms tasks into purpose — even hard or tedious work becomes fulfilling with context.  Knowing _why_ we do something sustains effort. #Career #SelfCare Disconnect from purpose breeds burnout. #EmotionalSelfRegulation #CreatingRoutines  Reconnect daily work to a larger mission. #HelpfulRoutines #MakeDecisionsAndLead
+- Sacrifice is not suffering — it’s investment in meaning. #EmotionalSelfRegulation #CreatingRoutines 
+- Meaning compounds over time; small daily acts matter. #CreatingRoutines #HelpfulRoutines</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Helpful Routines</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Sleep, exercise, eat.</li><li>Floss and protect your teeth</li><li>Lift weights. Add cardio, mobility work, and sleep; avoid letting alcohol, drugs or excess weight creep in. #workout</li><li>Wear sunscreen.</li><li>Learn to cook.</li><li>Start hobbies that age well (music, languages, hiking).</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Sleep, exercise, eat.
+- Floss and protect your teeth
+- Lift weights. Add cardio, mobility work, and sleep; avoid letting alcohol, drugs or excess weight creep in. #workout
+- Wear sunscreen.
+- Learn to cook.
+- Start hobbies that age well (music, languages, hiking).
+-  **Build a baseline** – Three non-negotiables: a workout routine you can still do at 50, an automatic monthly investment into broad index funds, and eight hours of sleep.
+- **Automate good behavior** – Auto-draft savings, standing workout times, Sunday meal prep. Willpower is finite; systems last.
+- **Audit your circle** – Surround yourself with people who model the future you want—fit friends, fiscally responsible peers, emotionally mature partners.
+- **Iterate, don’t ruminate** – Write the plan, act, review, adjust. Momentum beats perfect timing.
+- **Enjoy the runway** – Travel, experiment with hobbies, take well-calculated risks while responsibilities are low—but keep the guardrails above in place so experiments don’t derail the long game.
+- - The same mindset that wins in battle — clarity, accountability, discipline — also wins in everyday situations. #CreatingRoutines #HelpfulRoutines
+- Complex plans break down under pressure; simple ones guide action when chaos hits. #CreatingRoutines #HelpfulRoutines
+- Multitasking in chaos leads to failure; prioritization brings clarity. #CreatingRoutines #HelpfulRoutines
+- Identify risks, contingencies, and fallback options before action. #CreatingRoutines #HelpfulRoutines
+- Small, reversible decisions maintain adaptability. #CreatingRoutines #HelpfulRoutines
+- Consistent standards liberate creativity and initiative within boundaries. #CreatingRoutines #HelpfulRoutines
+- Extreme ownership must become culture, not a slogan. #CreatingRoutines #HelpfulRoutines
+- Focus less on lofty goals and more on _systems_—the repeatable processes that naturally deliver outcomes. #CreatingRoutines #HelpfulRoutines
+- Habits magnify their impact as they repeat; neglect compounds too, so small errors also matter. #CreatingRoutines #HelpfulRoutines
+- Understanding each stage allows intentional redesign—strengthen positive loops, weaken destructive ones. #HelpfulRoutines #CreatingRoutines
+- Identify your current cues using a habit audit to see what truly drives your actions. #CreatingRoutines #HelpfulRoutines
+- Implementation intentions (“I will [behavior] at [time] in [place]”) turn ideas into concrete triggers. #CreatingRoutines #HelpfulRoutines
+- Rearrange surroundings to make healthy or productive choices friction-free. #CreatingRoutines #HelpfulRoutines
+- Remove cues that activate undesired habits—delete apps, clear snacks, limit notifications. #HelpfulRoutines #EmotionalSelfRegulation
+- Pair necessary actions with enjoyable ones (listen to music only while cleaning). #HelpfulRoutines #CreatingRoutines
+- Break big actions into smaller steps to lower mental barriers. #CreatingRoutines #HelpfulRoutines
+- Establish the habit first, then optimize it later. #CreatingRoutines #HelpfulRoutines
+- Eliminate unnecessary decisions to save cognitive energy. #HelpfulRoutines #SelfCare
+- Reduce any habit to a two-minute entry point (“read one page,” “lace shoes”). #HelpfulRoutines #CreatingRoutines
+- Pre-commit to actions through scheduling or accountability. #CreatingRoutines #HelpfulRoutines
+- Visual tracking (streak charts, journals) provides tangible proof of progress. #CreatingRoutines #HelpfulRoutines
+- Track habits daily; data turns discipline into a game. #CreatingRoutines #HelpfulRoutines
+- Practice intensively where aptitude meets enthusiasm—the “zone of potential.” #CreatingRoutines #HelpfulRoutines
+- Build feedback systems to sense when to push or rest. #EffectiveSelfTalk #HelpfulRoutines
+- Regularly audit routines to ensure they still align with your goals. #CreatingRoutines #HelpfulRoutines
+- Focus on the system—your daily rhythm is the real product. #EffectiveSelfTalk #HelpfulRoutines
+- Practice presence through breathing and rhythm. #HelpfulRoutines
+- Observe before you try to change. #HelpfulRoutines
+- Build gentle, sustainable focus routines. #CreatingRoutines #HelpfulRoutines
+- Test, learn, adapt — small iterative steps yield breakthroughs. #HelpfulRoutines #CreatingRoutines
+- You can be a minus, zero, or plus. Especially when I’m entering a new situation and don’t yet have the lay of the land, I think about how to aim to be a zero and try to contribute in small ways without creating disruptions. The best way to contribute to a brand-new environment is not by trying to prove what a wonderful addition you are. It’s by trying to have a neutral impact, to observe and learn from those who are already there, and to pitch in with the grunt work wherever possible. One benefit of aiming to be a zero: it’s an attainable goal. Plus, it’s often a good way to get to plus one. #MakeDecisionsAndLead #PeopleSkills #HelpfulRoutines 
+- True competition is identical with true cooperation. #HelpfulRoutines 
+- When it comes to overcoming obstacles, there are three kinds of people. The first kind sees most obstacles as insurmountable and walks away. The second kind sees an obstacle and says, I can overcome it, and starts to dig under, climb over, or blast through it. The third type of person, before deciding to overcome the obstacle, tries to find a viewpoint where what is on the other side of the obstacle can be seen. Then, only if the reward is worth the effort, does he attempt to overcome the obstacle. #HelpfulRoutines 
+- Eleanor Roosevelt: learn from the mistakes of others. You can't live long enough to make them all yourself. #HelpfulRoutines 
+- What was the key ingredient that characterized the winners, the companies that may not have come up with an idea first, but who made it work? The answer can be conveyed in one word: discipline. This is not just the discipline to iterate a creative idea into a rigorous solution; it is also the discipline to get the manufacturing process perfect, the supply lines faultless, and delivery seamless.
+- Growth-oriented culture: we progress fastest when we face up to failure—and learn from it. #HelpfulRoutines</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">People skills</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Ownership, humility, and teamwork are the foundation of trust. #PeopleSkills #Relationships</li><li>Ownership breeds empowerment — when you stop blaming others, you gain the power to change results. #Career #PeopleSkills</li><li>Inspire performance through belief, example, and accountability — not fear. #PeopleSkills #CommunicatingEffectively</li><li>If you don’t understand or support the mission, seek clarity, not passive compliance. #CommunicatingEffectively #PeopleSkills</li><li>Humility allows adaptation and cooperation. #PeopleSkills #Relationships</li><li>Mutual support ensures progress under pressure; collaboration beats competition internally. #PeopleSkills #CommunicatingEffectively</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Ownership, humility, and teamwork are the foundation of trust. #PeopleSkills #Relationships
+- Ownership breeds empowerment — when you stop blaming others, you gain the power to change results. #Career #PeopleSkills
+- Inspire performance through belief, example, and accountability — not fear. #PeopleSkills #CommunicatingEffectively
+- If you don’t understand or support the mission, seek clarity, not passive compliance. #CommunicatingEffectively #PeopleSkills
+- Humility allows adaptation and cooperation. #PeopleSkills #Relationships
+- Mutual support ensures progress under pressure; collaboration beats competition internally. #PeopleSkills #CommunicatingEffectively
+- Complex plans break down under pressure; simple ones guide action when chaos hits. #CreatingRoutines #HelpfulRoutines - Ensure everyone — from senior leaders to frontline — understands the mission clearly. #CommunicatingEffectively #PeopleSkills
+- Clear roles and trust at every level make large teams agile. #PeopleSkills #Networking
+- Understand your boss’s intent as deeply as your own team’s needs. #PeopleSkills #Networking
+- Decisive action builds confidence across the team. #EffectiveSelfTalk #PeopleSkills
+- Use community norms and shared goals to make good behavior socially rewarding. #Relationships #PeopleSkills
+- Peer pressure can work positively when aligned with your goals. #PeopleSkills #Career
+- Pair support with compassion—accountability works best in safety, not fear. #PeopleSkills #SelfCare
+- The opponent helps you grow. #PeopleSkills #Relationships
+- Cultivate humility and psychological safety in teams. #PeopleSkills #HowToSetBoundaries
+- Praise effort and learning, not innate talent. #Relationships #PeopleSkills
+- Fear-based environments lead to concealment. #PeopleSkills #HowToSetBoundaries
+- Giving feedback well requires empathy and clarity. #PeopleSkills #Relationships
+- The best leaders and learners treat every failure as a gift. #PeopleSkills #Relationships
+- Engage teams in co-creating the big picture. #PeopleSkills #Networking
+- Apply the same thinking to relationships and teams — listen to the “silent majority.” #PeopleSkills #Relationships
+- Win hearts and minds through fair process and transparency. #CommunicatingEffectively #PeopleSkills
+- Fair process: engagement, explanation, and clarity of expectations. #CommunicatingEffectively #PeopleSkills
+- Curiosity and compassion drive innovation. #SelfCare #PeopleSkills
+- Missions attract others and create momentum. #Networking #PeopleSkills
+- Focus on service and contribution, not self-focus. #PeopleSkills #Networking
+- Craft messages that respect time and add value. #Career #PeopleSkills
+- Surround yourself with doers, not dreamers. #Networking #PeopleSkills
+- Make your ask easy to fulfill. #PeopleSkills #Career
+- Vulnerability is a leadership skill. #PeopleSkills #Relationships
+- Mixing them (e.g., paying a friend for help) creates tension. #Relationships #PeopleSkills
+- Align goals with contribution and impact. #PeopleSkills #Networking
+- Social proof normalizes unethical behavior. #PeopleSkills #Relationships
+- Ethical leadership starts with culture design, not punishment. #CommunicatingEffectively #PeopleSkills
+- You can be a minus, zero, or plus. Especially when I’m entering a new situation and don’t yet have the lay of the land, I think about how to aim to be a zero and try to contribute in small ways without creating disruptions. The best way to contribute to a brand-new environment is not by trying to prove what a wonderful addition you are. It’s by trying to have a neutral impact, to observe and learn from those who are already there, and to pitch in with the grunt work wherever possible. One benefit of aiming to be a zero: it’s an attainable goal. Plus, it’s often a good way to get to plus one. #MakeDecisionsAndLead #PeopleSkills #HelpfulRoutines</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Relationships</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>“Pick the kind, honest woman over the merely hot one.” Integrity, shared values and teamwork beat looks in the long run.</li><li>Ownership, humility, and teamwork are the foundation of trust. #PeopleSkills #Relationships</li><li>Humility allows adaptation and cooperation. #PeopleSkills #Relationships</li><li>Departments, families, or teams must function as one unit, not isolated silos. #Relationships #Career</li><li>Accountability flows both ways — leaders and followers must align expectations. #MakeDecisionsAndLead #Relationships</li><li>Leadership extends beyond the workplace — it shapes families, communities, and self. #Relationships #MakeDecisionsAndLead</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- “Pick the kind, honest woman over the merely hot one.” Integrity, shared values and teamwork beat looks in the long run.
+ - Ownership, humility, and teamwork are the foundation of trust. #PeopleSkills #Relationships 
+ - Humility allows adaptation and cooperation. #PeopleSkills #Relationships 
+ - Departments, families, or teams must function as one unit, not isolated silos. #Relationships #Career 
+ - Accountability flows both ways — leaders and followers must align expectations. #MakeDecisionsAndLead #Relationships 
+ - Leadership extends beyond the workplace — it shapes families, communities, and self. #Relationships #MakeDecisionsAndLead 
+ - Shifting focus from outcomes to identity reduces pressure and increases intrinsic motivation. #Career #Relationships 
+ - People succeed not because they’re more disciplined but because they’ve reduced temptation. #Career #Relationships 
+ - Use community norms and shared goals to make good behavior socially rewarding. #Relationships #PeopleSkills 
+ - Join groups where desired behavior is the cultural default—identity and belonging reinforce action. #Networking #Relationships 
+ - Introduce short-term incentives until intrinsic motivation develops. #Relationships #Career 
+ - Public commitments or partners increase follow-through through social pressure. #Relationships #Networking 
+ - Release comparison to others. #Relationships #EmotionalSelfRegulation 
+ - The opponent helps you grow. #PeopleSkills #Relationships 
+ - Life is the ultimate inner game — lead yourself first. #Career #Relationships 
+ - Praise effort and learning, not innate talent. #Relationships #PeopleSkills 
+ - Compound learning applies to fitness, finances, and relationships alike. #Budgeting #SavingForRetirement #Relationships 
+ - Psychological safety encourages transparency. #Relationships #CommunicatingEffectively 
+ - Shared learning strengthens trust across teams. #Relationships #Networking 
+ - Giving feedback well requires empathy and clarity. #PeopleSkills #Relationships 
+ - The best leaders and learners treat every failure as a gift. #PeopleSkills #Relationships 
+ - The GTD mindset applies to every domain — work, home, health, and relationships. #Career #Relationships #MakeDecisionsAndLead 
+ - Apply the same thinking to relationships and teams — listen to the “silent majority.” #PeopleSkills #Relationships 
+ - Trust and transparency accelerate change. #Relationships #Career 
+ - The best strategies are human-centered, not competitor-centered. #CommunicatingEffectively #Relationships 
+ - Vulnerability is a leadership skill. #PeopleSkills #Relationships 
+ - Mixing them (e.g., paying a friend for help) creates tension. #Relationships #PeopleSkills 
+ - Perspective-taking reduces emotional bias in selling or decision-making. #Career #Relationships 
+ - Challenge negative expectations to reset reality. #MakeDecisionsAndLead #Relationships 
+ - Environment and justification drive dishonesty more than gain. #Career #Relationships 
+ - We rationalize small lies to preserve a positive self-image. #SelfCare #Relationships 
+ - Morality, not punishment, limits dishonesty. #Career #Relationships</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">How to make friends</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Build real friendships; ask for help early.</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Build real friendships; ask for help early.</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Emotional self-regulation</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Say “No” without guilt.</li><li>When things go wrong, analyze what _you_ could have done differently. #EmotionalSelfRegulation #SelfCare</li><li>A leader’s attitude cascades down; calm confidence turns chaos into order. #EmotionalSelfRegulation #EffectiveSelfTalk</li><li>Belief transforms obstacles into challenges worth solving. #EffectiveSelfTalk #EmotionalSelfRegulation</li><li>Pride and defensiveness blind you to feedback and weaken trust. #SelfCare #EmotionalSelfRegulation</li><li>Stay calm, assess, and tackle issues sequentially — “Relax, look around, make a call.” #EmotionalSelfRegulation #EffectiveSelfTalk</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Say “No” without guilt.
+- When things go wrong, analyze what _you_ could have done differently. #EmotionalSelfRegulation #SelfCare
+- A leader’s attitude cascades down; calm confidence turns chaos into order. #EmotionalSelfRegulation #EffectiveSelfTalk
+- Belief transforms obstacles into challenges worth solving. #EffectiveSelfTalk #EmotionalSelfRegulation
+- Pride and defensiveness blind you to feedback and weaken trust. #SelfCare #EmotionalSelfRegulation
+- Stay calm, assess, and tackle issues sequentially — “Relax, look around, make a call.” #EmotionalSelfRegulation #EffectiveSelfTalk
+- Every strength becomes a weakness if taken too far — balance aggression with caution, confidence with humility. #SelfCare #EmotionalSelfRegulation
+- Progress often feels invisible because small gains take time to cross a threshold where results become visible—patience is key. #EmotionalSelfRegulation #SelfCare
+- When behavior aligns with identity (“I’m a healthy person”), consistency feels natural instead of forced. #SelfCare #EmotionalSelfRegulation
+- The craving is the engine; habits exist to satisfy underlying needs (comfort, connection, relief). #SelfCare #EmotionalSelfRegulation
+- Visual reminders—like leaving running shoes by the door—turn intention into action. #SelfCare #EmotionalSelfRegulation
+- Change contexts when habits stall—new spaces disrupt old triggers. #SelfCare #EmotionalSelfRegulation
+- Remove cues that activate undesired habits—delete apps, clear snacks, limit notifications. #HelpfulRoutines #EmotionalSelfRegulation
+- Add friction to negative behaviors—passwords, distance, or delays reduce temptation. #EmotionalSelfRegulation #EffectiveSelfTalk
+- Increase friction for temptations so backsliding becomes effortful. #SelfCare #EmotionalSelfRegulation
+- Missing once is fine—missing twice resets momentum; consistency matters more than perfection. #EmotionalSelfRegulation #SelfCare
+- Stay just beyond comfort to stay engaged; boredom or overwhelm kill progress. #EmotionalSelfRegulation #SelfCare
+- Periodic novelty or challenge keeps engagement high. #SelfCare #EmotionalSelfRegulation
+- Most struggles are internal, not external. #EmotionalSelfRegulation #EffectiveSelfTalk
+- Self-criticism undermines confidence. #EffectiveSelfTalk #EmotionalSelfRegulation
+- Over-thinking disrupts intuition. #MakeDecisionsAndLead #EmotionalSelfRegulation
+- Awareness without criticism builds self-trust. #EmotionalSelfRegulation
+- Curiosity outperforms perfectionism. #EmotionalSelfRegulation
+- Focus on the task’s sensory details, not results. #EmotionalSelfRegulation
+- Release comparison to others. #Relationships #EmotionalSelfRegulation
+- Peace, performance, and purpose align through presence. #EmotionalSelfRegulation #MakeDecisionsAndLead
+- Failure is data, not shame. #EmotionalSelfRegulation #EffectiveSelfTalk
+- Ego and self-justification block learning. #EmotionalSelfRegulation
+- Mistakes are stepping stones to competence. #EmotionalSelfRegulation #EffectiveSelfTalk
+- Replace punishment with curiosity. #EmotionalSelfRegulation #SelfCare
+- Mistakes should not be stigmatized but regarded as learning opportunities #EmotionalSelfRegulation 
+-  Failure shows us that the world is in some way different to the way we imagined it to be. #EmotionalSelfRegulation 
+- Learning from mistakes is not a drain on resources; it is the most effective way of safeguarding resources #EmotionalSelfRegulation 
+- It is only when we have staked our ego that our mistakes of judgment become threatening. #EmotionalSelfRegulation 
+- Every error, every flaw, every failure, however small, is a marginal gain in disguise. #EmotionalSelfRegulation 
+- Michael Jordan: "I’ve missed more than nine thousand shots. I’ve lost almost three hundred games. Twenty-six times I’ve been trusted to take the game-winning shot and missed.”
+- The mistaken idea that success is an instant phenomenon destroys resilience. #EmotionalSelfRegulation</div>
+          </div>
+        </div>
+      </article>
+    
+      </div>
+    </details>
+    
+
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Career">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Career</h3><span class="text-xs text-brand-700 dark:text-brand-300">Markdown Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Communicating effectively</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Inspire performance through belief, example, and accountability — not fear. #PeopleSkills #CommunicatingEffectively</li><li>If you don’t understand or support the mission, seek clarity, not passive compliance. #CommunicatingEffectively #PeopleSkills</li><li>Mutual support ensures progress under pressure; collaboration beats competition internally. #PeopleSkills #CommunicatingEffectively</li><li>Ensure everyone — from senior leaders to frontline — understands the mission clearly. #CommunicatingEffectively #PeopleSkills</li><li>Clear communication of shifting priorities keeps everyone aligned. #Career #CommunicatingEffectively</li><li>Micromanagement kills initiative; trust builds speed and ownership. #Delegation #Career</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Inspire performance through belief, example, and accountability — not fear. #PeopleSkills #CommunicatingEffectively
+- If you don’t understand or support the mission, seek clarity, not passive compliance. #CommunicatingEffectively #PeopleSkills
+- Mutual support ensures progress under pressure; collaboration beats competition internally. #PeopleSkills #CommunicatingEffectively
+- Ensure everyone — from senior leaders to frontline — understands the mission clearly. #CommunicatingEffectively #PeopleSkills
+- Clear communication of shifting priorities keeps everyone aligned. #Career #CommunicatingEffectively
+- Micromanagement kills initiative; trust builds speed and ownership. #Delegation #Career
+- Everyone must understand the commander’s intent — the “why” behind actions. #MakeDecisionsAndLead #CommunicatingEffectively
+- Simplicity, clarity, and communication turn plans into execution. #MakeDecisionsAndLead #CommunicatingEffectively
+- _Leading down_: provide clarity, context, and support. _Leading up_: offer information, not complaints. #CommunicatingEffectively #Career
+- Give the mind clear images, not commands. #CommunicatingEffectively
+- True winning = expressing full potential. #Career #CommunicatingEffectively
+- Use calm focus to communicate better at work. #CommunicatingEffectively
+- Medicine and corporate cultures often suppress mistakes, preventing learning. #Career #CommunicatingEffectively
+- Honest debriefs improve future results in any field. #CommunicatingEffectively
+- Failure without analysis is wasted data. #CommunicatingEffectively
+- Psychological safety encourages transparency. #Relationships #CommunicatingEffectively
+- Accountability means fixing the process, not assigning blame. #CommunicatingEffectively #Career
+- Request regular, honest feedback to expose blind spots. #CommunicatingEffectively #Networking
+- Learning organizations outperform perfectionist ones. #CommunicatingEffectively
+- In careers, build transparent review processes. #Career #CommunicatingEffectively
+- Value innovation: pursue differentiation _and_ low cost simultaneously. #Negotiation #CommunicatingEffectively
+- The **Strategy Canvas** visualizes how competitors invest across factors. #Career #CommunicatingEffectively
+- Communicate strategy visually and clearly. #CommunicatingEffectively #Networking
+- Draw your strategy canvas to visualize opportunities. #CommunicatingEffectively
+- Find common pain points and unmet needs. #CommunicatingEffectively
+- Win hearts and minds through fair process and transparency. #CommunicatingEffectively #PeopleSkills
+- Fair process: engagement, explanation, and clarity of expectations. #CommunicatingEffectively #PeopleSkills
+- Balance all three to create a lasting blue ocean. #Networking #CommunicatingEffectively
+- The best strategies are human-centered, not competitor-centered. #CommunicatingEffectively #Relationships
+- Deliberate practice applies to any skill: communication, leadership, negotiation. #CommunicatingEffectively #Negotiation
+- Every connection starts with genuine curiosity. #Networking #CommunicatingEffectively
+- Collaboration multiplies breakthroughs. #Career #CommunicatingEffectively</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Delegation</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Micromanagement kills initiative; trust builds speed and ownership. #Delegation #Career</li><li>Engage key players at all levels in the planning process. #Career #Delegation</li><li>Delegate what you can; defer the rest. #Delegation #MakeDecisionsAndLead</li><li>Empower teams with purpose, not just tasks. #Delegation</li><li>Once you have career capital, use it to shape meaningful work. #Negotiation #Delegation</li><li>Invest career capital in opportunities aligned with purpose. #Negotiation #Delegation</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Micromanagement kills initiative; trust builds speed and ownership. #Delegation #Career
+- Engage key players at all levels in the planning process. #Career #Delegation
+- Delegate what you can; defer the rest. #Delegation #MakeDecisionsAndLead
+- Empower teams with purpose, not just tasks. #Delegation
+- Once you have career capital, use it to shape meaningful work. #Negotiation #Delegation
+- Invest career capital in opportunities aligned with purpose. #Negotiation #Delegation
+- Build transparency and separation of duties to reduce conflicts. #Delegation #Negotiation
+- Involving people in creation boosts commitment. #Delegation #Networking
+- Over-monitoring or distrust kills intrinsic drive. #Delegation #Relationships</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Networking</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Clear roles and trust at every level make large teams agile. #PeopleSkills #Networking</li><li>Understand your boss’s intent as deeply as your own team’s needs. #PeopleSkills #Networking</li><li>Join groups where desired behavior is the cultural default—identity and belonging reinforce action. #Networking #Relationships</li><li>Public commitments or partners increase follow-through through social pressure. #Relationships #Networking</li><li>Learn by observing and imitating excellence. #Networking</li><li>Shared learning strengthens trust across teams. #Relationships #Networking</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Clear roles and trust at every level make large teams agile. #PeopleSkills #Networking
+- Understand your boss’s intent as deeply as your own team’s needs. #PeopleSkills #Networking
+- Join groups where desired behavior is the cultural default—identity and belonging reinforce action. #Networking #Relationships
+- Public commitments or partners increase follow-through through social pressure. #Relationships #Networking
+- Learn by observing and imitating excellence. #Networking
+- Shared learning strengthens trust across teams. #Relationships #Networking
+- Request regular, honest feedback to expose blind spots. #CommunicatingEffectively #Networking
+- Aim to make competition irrelevant, not to win against it. #Negotiation #Networking
+- Communicate strategy visually and clearly. #CommunicatingEffectively #Networking
+- Engage teams in co-creating the big picture. #PeopleSkills #Networking
+- Identify three tiers of non-customers and what keeps them out. #Networking #Career
+- Address cognitive, resource, motivational, and political hurdles. #Career #Networking
+- Balance all three to create a lasting blue ocean. #Networking #CommunicatingEffectively
+- Gaining control too early can backfire; earn it through excellence. #Career #Networking
+- Missions attract others and create momentum. #Networking #PeopleSkills
+- Focus on service and contribution, not self-focus. #PeopleSkills #Networking
+- The Third Door is a mindset: resourcefulness beats resources. #EffectiveSelfTalk #Networking
+- Boldness attracts momentum. #Career #Networking
+- Every connection starts with genuine curiosity. #Networking #CommunicatingEffectively
+- Surround yourself with doers, not dreamers. #Networking #PeopleSkills
+- Specificity + sincerity beats formality every time. #Networking #CommunicatingEffectively
+- Seek mentors who challenge you to grow. #Networking #Career
+- The Third Door mindset applies to careers, relationships, and life. #MakeDecisionsAndLead #Networking
+- Social rewards can be more powerful than money. #Networking #Career
+- Align goals with contribution and impact. #PeopleSkills #Networking
+- Choose peers and teams with strong moral culture. #Networking #SelfCare
+- Keep feedback loops tangible and human. #Career #Networking
+- Involving people in creation boosts commitment. #Delegation #Networking
+- Reciprocity (giving back) strengthens social bonds. #Relationships #Networking</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">How to set boundaries</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Cultivate humility and psychological safety in teams. #PeopleSkills #HowToSetBoundaries</li><li>Fear-based environments lead to concealment. #PeopleSkills #HowToSetBoundaries</li><li>Learn to say no strategically to protect time and focus. #HowToSetBoundaries #SelfCare</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Cultivate humility and psychological safety in teams. #PeopleSkills #HowToSetBoundaries
+- Fear-based environments lead to concealment. #PeopleSkills #HowToSetBoundaries
+- Learn to say no strategically to protect time and focus. #HowToSetBoundaries #SelfCare</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Negotiation</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Value innovation: pursue differentiation _and_ low cost simultaneously. #Negotiation #CommunicatingEffectively</li><li>Aim to make competition irrelevant, not to win against it. #Negotiation #Networking</li><li>Ensure the new offering is commercially viable _and_ desirable. #Negotiation #Career</li><li>Reinvent before you are forced to. #Career #Negotiation</li><li>Once you have career capital, use it to shape meaningful work. #Negotiation #Delegation</li><li>Invest career capital in opportunities aligned with purpose. #Negotiation #Delegation</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Value innovation: pursue differentiation _and_ low cost simultaneously. #Negotiation #CommunicatingEffectively
+- Aim to make competition irrelevant, not to win against it. #Negotiation #Networking
+#MakeDecisionsAndLead #Career #Negotiation
+- Ensure the new offering is commercially viable _and_ desirable. #Negotiation #Career
+- Reinvent before you are forced to. #Career #Negotiation
+- Once you have career capital, use it to shape meaningful work. #Negotiation #Delegation
+- Invest career capital in opportunities aligned with purpose. #Negotiation #Delegation
+- Deliberate practice applies to any skill: communication, leadership, negotiation. #CommunicatingEffectively #Negotiation
+- Being “so good they can’t ignore you” creates lasting passion, freedom, and purpose. #EffectiveSelfTalk #Negotiation 
+- Relative comparison skews value perception. #Budgeting #Negotiation
+- Initial prices or numbers shape all future expectations. #Negotiation #Budgeting
+- “Free” often distorts true value and tradeoffs. #MakeDecisionsAndLead #Negotiation
+- Build trust and reciprocity before transactions. #CommunicatingEffectively #Negotiation
+- The “endowment effect” inflates our sense of worth. #Negotiation #Money
+- The mind associates cost with quality. #Negotiation #Money
+- The “rational model of crime” fails to explain most real behavior. #MakeDecisionsAndLead #Negotiation
+- Distance from money or victims increases cheating. #Negotiation #Career
+- Conflicts of interest often go unnoticed by the person in conflict. #Negotiation #Relationships
+- Build transparency and separation of duties to reduce conflicts. #Delegation #Negotiation
+- We overvalue financial rewards and undervalue purpose and appreciation. #Negotiation #Budgeting
+- Paying for behavior changes its meaning (“I’m doing it for money” instead of “I care”). #Negotiation #Career</div>
+          </div>
+        </div>
+      </article>
+    
+      </div>
+    </details>
+    
+
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Money">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Money</h3><span class="text-xs text-brand-700 dark:text-brand-300">Markdown Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Budgeting</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Saving Calculator Tool #tools</li><li>Automate success—automatic transfers, meal prep, recurring reminders. #Budgeting #MealPlanningAndGroceryShopping</li><li>Use technology—auto-save, recurring tasks—to enforce consistency. #Budgeting #SavingForRetirement</li><li>Compound learning applies to fitness, finances, and relationships alike. #Budgeting #SavingForRetirement #Relationships</li><li>Focus first on creating exceptional value, then price strategically. #Budgeting #SavingForRetirement</li><li>Recognizing irrationality helps improve financial and life choices. #Budgeting #SelfCare</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Saving Calculator Tool #tools
+- - Automate success—automatic transfers, meal prep, recurring reminders. #Budgeting #MealPlanningAndGroceryShopping
+- Use technology—auto-save, recurring tasks—to enforce consistency. #Budgeting #SavingForRetirement
+- Compound learning applies to fitness, finances, and relationships alike. #Budgeting #SavingForRetirement #Relationships
+- Focus first on creating exceptional value, then price strategically. #Budgeting #SavingForRetirement
+- Recognizing irrationality helps improve financial and life choices. #Budgeting #SelfCare
+- Relative comparison skews value perception. #Budgeting #Negotiation
+- Initial prices or numbers shape all future expectations. #Negotiation #Budgeting
+- Free triggers emotional excitement, not rational analysis. #Budgeting #SavingForRetirement
+- Plan ahead for emotionally charged situations (money, relationships, negotiation). #MakeDecisionsAndLead #Budgeting
+- Immediate rewards dominate long-term goals. #SavingForRetirement #Budgeting
+- Marketers exploit this with premium pricing. #Career #Budgeting
+- Set default choices that favor your goals (auto-save, pre-commit). #Budgeting #SavingForRetirement
+- Using tokens or digital money increases cheating. #Money #Budgeting
+- Collective integrity sustains long-term prosperity. #SavingForRetirement #Budgeting
+- We overvalue financial rewards and undervalue purpose and appreciation. #Negotiation #Budgeting
+- Paying for behavior changes its meaning (“I’m doing it for money” instead of “I care”). #Negotiation #Career
+- Bonuses and penalties shape short-term compliance, not long-term engagement. #MakeDecisionsAndLead #Budgeting</div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-4">
+        <header class="flex items-center justify-between gap-3">
+          <h4 class="font-semibold">Saving for retirement</h4>
+          <div class="flex items-center gap-2">
+            <button class="ln-toggle inline-flex items-center text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false">Show notes</button>
+          </div>
+        </header>
+        <div class="mt-2">
+          <p class="text-xs uppercase tracking-wide text-slate-500">TL;DR</p>
+          <ul class="mt-1 list-disc pl-5 text-sm space-y-1 tldr-list">
+            <li>Start now with a Roth IRA/401(k); buy broad-market index funds; live below your means; kill credit-card debt fast.</li><li>Investment Calculator Tool #tools</li><li>Mortgage Calculator Tool #tools</li><li>Rent vs. Buy Calculator Tool #tools</li><li>Build the life you want to have and then plan to achieve it. Retire **to** something, not from something.</li><li>Use technology—auto-save, recurring tasks—to enforce consistency. #Budgeting #SavingForRetirement</li>
+          </ul>
+        </div>
+        <div class="mt-3 ln-notes hidden">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+            <div data-md class="whitespace-pre-wrap">- Start now with a Roth IRA/401(k); buy broad-market index funds; live below your means; kill credit-card debt fast.
+- Investment Calculator Tool #tools
+- Mortgage Calculator Tool #tools
+- Rent vs. Buy Calculator Tool #tools
+-  Build the life you want to have and then plan to achieve it. Retire **to** something, not from something.
+- Use technology—auto-save, recurring tasks—to enforce consistency. #Budgeting #SavingForRetirement
+- Compound learning applies to fitness, finances, and relationships alike. #Budgeting #SavingForRetirement #Relationships
+- Focus first on creating exceptional value, then price strategically. #Budgeting #SavingForRetirement
+- Skill development is the currency of freedom and purpose. #SavingForRetirement #Career
+- Continuous learning sustains motivation and growth. #HelpfulRoutines #SavingForRetirement
+- “Good work” evolves with you — keep adjusting the balance. #SavingForRetirement #Career
+- Be aware of anchors when evaluating offers, prices, or jobs. #Money #SavingForRetirement
+- Free triggers emotional excitement, not rational analysis. #Budgeting #SavingForRetirement
+- Immediate rewards dominate long-term goals. #SavingForRetirement #Budgeting
+- New possessions and promotions bring fleeting joy. #SelfCare #SavingForRetirement
+- Set default choices that favor your goals (auto-save, pre-commit). #Budgeting #SavingForRetirement
+- Collective integrity sustains long-term prosperity. #SavingForRetirement #Budgeting
+- Use money to support purpose, not substitute for it. #SavingForRetirement #EffectiveSelfTalk</div>
+          </div>
+        </div>
+      </article>
+    
+      </div>
+    </details>
+    
+
+          <details class="topic group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 p-5" data-title="Life situations">
+            <summary class="list-none cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2"><h3 class="font-semibold">Life situations</h3><span class="text-xs text-brand-700 dark:text-brand-300">Markdown Guide</span></div>
+              <svg class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+      <div class="mt-3 sticky top-16 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2" aria-label="Chips filters">
+            <button class="ln-chip ln-chip-active rounded-full px-3 py-1 text-xs font-medium border border-brand-300/60 dark:border-brand-700/60">All</button>
+            <!-- dynamic chips will be appended here -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex-1 relative block">
+              <span class="sr-only">Search within topic</span>
+              <input class="ln-topic-search w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 px-3 py-2 pl-9 text-sm focus:ring-2 focus:ring-brand-400 focus:border-transparent" placeholder="Search within this topic…">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </label>
+          </div>
+          <div class="ln-toc flex gap-2 overflow-x-auto text-xs" aria-label="In-topic navigation">
+            <!-- dynamic TOC pills go here -->
+          </div>
+        </div>
+      </div>
+    
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        
+      </div>
+    </details>
+    
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-16 border-t border-slate-200/60 dark:border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© <span id="year"></span> Life Navigation</p>
+        <nav class="flex gap-4" aria-label="Footer">
+          <a class="hover:underline" href="#">Privacy</a>
+          <a class="hover:underline" href="#">Terms</a>
+          <a class="hover:underline" href="#">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-5 right-5 hidden rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 p-3 shadow-lg hover:opacity-90" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    </button>
+
+    <script>
+      // Mobile nav
+      const navToggle = document.getElementById('nav-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      navToggle?.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('hidden');
+        navToggle.setAttribute('aria-expanded', String(!open));
+      });
+
+      // Theme toggle
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        localStorage.setItem(themeStorageKey, next);
+        applyTheme(next);
+      });
+
+      // Search: filters topics by data-title + summary text
+      const search = document.getElementById('global-search');
+      const topicsGrid = document.getElementById('topics-grid');
+      const filterTopics = () => {
+        const q = (search?.value || '').toLowerCase().trim();
+        topicsGrid?.querySelectorAll('.topic').forEach(card => {
+          const text = (card.getAttribute('data-title') + ' ' + card.querySelector('summary')?.innerText + ' ' + card.innerText).toLowerCase();
+          card.classList.toggle('hidden', !!q && !text.includes(q));
+        });
+      };
+      search?.addEventListener('input', filterTopics);
+
+      // Onboarding demo content
+      const onbPanel = document.getElementById('onb-panel');
+      document.querySelectorAll('.onb-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const step = btn.getAttribute('data-onb-step');
+          const content = {
+            '1': '<strong>Profile</strong>: age, location, household size. This tunes timelines & costs.',
+            '2': '<strong>Goals</strong>: home purchase, debt‑free date, retirement target age.',
+            '3': '<strong>Finish</strong>: we build a personalized checklist with reminders.'
+          }[step] || 'Select a step to begin.';
+          onbPanel.innerHTML = content;
+        });
+      });
+
+      // Tools logic (embedded under topics)
+      document.getElementById('ef-calc')?.addEventListener('click', () => {
+        const expenses = parseFloat(document.getElementById('ef-expenses').value || '0');
+        const months = Math.max(0, parseInt(document.getElementById('ef-months').value || '0', 10));
+        const amount = Math.max(0, Math.round(expenses * months));
+        document.getElementById('ef-output').textContent = amount ? `Target: $${amount.toLocaleString()}` : 'Enter your expenses and months.';
+      });
+
+      document.getElementById('rb-calc')?.addEventListener('click', () => {
+        const rent = parseFloat(document.getElementById('rb-rent').value || '0');
+        const price = parseFloat(document.getElementById('rb-price').value || '0');
+        const rate = (parseFloat(document.getElementById('rb-rate').value || '0')/100);
+        const downPct = (parseFloat(document.getElementById('rb-down').value || '0')/100);
+        if (!rent || !price || !rate) { document.getElementById('rb-output').textContent = 'Please fill in rent, price, and rate.'; return; }
+        const down = price * downPct;
+        const financed = price - down;
+        const monthlyRate = rate/12;
+        const years = 30; const n = years*12;
+        const mortgage = financed * (monthlyRate * Math.pow(1+monthlyRate, n)) / (Math.pow(1+monthlyRate, n) - 1);
+        const monthlyDelta = Math.max(1, rent - mortgage*0.6);
+        const monthsToBreakeven = Math.ceil(down / monthlyDelta);
+        const yrs = (monthsToBreakeven/12).toFixed(1);
+        document.getElementById('rb-output').textContent = `Rough break‑even: ~${monthsToBreakeven} months (~${yrs} years).`;
+      });
+
+      // Back to top
+      const backTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => backTop.classList.toggle('hidden', window.scrollY < 600));
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-md]').forEach(el => {
+          const raw = el.textContent;
+          try {
+            const html = marked.parse(raw);
+            el.innerHTML = html;
+            el.classList.remove('whitespace-pre-wrap');
+          } catch (e) {
+            console.error('Markdown render error', e);
+          }
+        });
+      });
+    </script>
+    
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ln-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('article');
+        const notes = card.querySelector('.ln-notes');
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.textContent = expanded ? 'Show notes' : 'Hide notes';
+        notes.classList.toggle('hidden');
+      });
+    });
+  });
+</script>
+
+
+<script>
+(function(){
+  const clampCount = 8; // TL;DR items visible by default
+
+  const iconFor = (title) => {
+    const t = title.toLowerCase();
+    if (t.includes('creating routine')) return '⏱️';
+    if (t.includes('helpful routine')) return '✨';
+    if (t.includes('people')) return '👥';
+    if (t.includes('relationships')) return '💞';
+    if (t.includes('emotional')) return '🧠';
+    if (t.includes('self-talk')) return '💬';
+    if (t.includes('make decisions') || t.includes('lead')) return '🚩';
+    if (t.includes('meal') || t.includes('grocery')) return '🛒';
+    if (t.includes('cooking')) return '🍳';
+    if (t.includes('communicating')) return '📣';
+    if (t.includes('delegation')) return '📤';
+    if (t.includes('network')) return '🕸️';
+    if (t.includes('negotiation')) return '🤝';
+    if (t.includes('budget')) return '💸';
+    if (t.includes('saving') || t.includes('retirement')) return '🐷';
+    if (t.includes('rent') || t.includes('buy')) return '🏠';
+    return '🧭';
+  };
+
+  const accentFor = (title) => {
+    const t = title.toLowerCase();
+    if (t.includes('creating routine') || t.includes('helpful')) return 'border-emerald-300 dark:border-emerald-700';
+    if (t.includes('people') || t.includes('relationships')) return 'border-sky-300 dark:border-sky-700';
+    if (t.includes('emotional') || t.includes('self-talk')) return 'border-fuchsia-300 dark:border-fuchsia-700';
+    if (t.includes('lead') || t.includes('decisions')) return 'border-amber-300 dark:border-amber-700';
+    if (t.includes('budget') || t.includes('saving') || t.includes('retirement')) return 'border-indigo-300 dark:border-indigo-700';
+    if (t.includes('negotiation') || t.includes('network')) return 'border-rose-300 dark:border-rose-700';
+    return 'border-slate-200 dark:border-slate-800';
+  };
+
+  const storageKey = (topicTitle, cardTitle) => `ln-checks::${topicTitle}::${cardTitle}`;
+
+  const buildChipsAndTags = (topicEl) => {
+    const chipBar = topicEl.querySelector('.ln-chip')?.parentElement; // container
+    const subcards = topicEl.querySelectorAll('article');
+    const tagCounts = {};
+    subcards.forEach(card => {
+      const mdNode = card.querySelector('.ln-notes [data-md]');
+      const mdText = mdNode ? mdNode.textContent : '';
+      const tags = Array.from(mdText.matchAll(/#([A-Za-z][A-Za-z0-9]+)/g)).map(m => m[1].toLowerCase());
+      card.dataset.tags = JSON.stringify(tags);
+      tags.forEach(t => tagCounts[t] = (tagCounts[t]||0)+1);
+    });
+    // Build top chips (max 10)
+    const top = Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    top.forEach(([tag,count]) => {
+      const btn = document.createElement('button');
+      btn.className = 'ln-chip rounded-full px-3 py-1 text-xs font-medium border border-slate-300 dark:border-slate-700';
+      btn.textContent = `#${tag}`;
+      chipBar.appendChild(btn);
+    });
+
+    // Chip behavior
+    chipBar.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.ln-chip');
+      if(!btn) return;
+      chipBar.querySelectorAll('.ln-chip').forEach(b=>b.classList.remove('ln-chip-active','bg-brand-600','text-white'));
+      btn.classList.add('ln-chip-active','bg-brand-600','text-white');
+      const token = btn.textContent === 'All' ? null : btn.textContent.slice(1).toLowerCase();
+      subcards.forEach(card => {
+        const tags = JSON.parse(card.dataset.tags || '[]');
+        const match = token ? tags.includes(token) : true;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  };
+
+  const buildTOC = (topicEl, topicTitle) => {
+    const toc = topicEl.querySelector('.ln-toc');
+    toc.innerHTML = '';
+    const subcards = Array.from(topicEl.querySelectorAll('article'));
+    subcards.forEach((card, idx) => {
+      const title = card.querySelector('h4')?.textContent?.trim() || `Section ${idx+1}`;
+      const id = `${topicTitle.toLowerCase().replace(/\s+/g,'-')}-${idx}`;
+      card.id = id;
+      // prepend icon to header
+      const icon = iconFor(title);
+      if (!card.querySelector('.ln-icon')) {
+        const h = card.querySelector('h4');
+        const span = document.createElement('span');
+        span.className = 'ln-icon mr-1';
+        span.textContent = icon;
+        h.prepend(span);
+      }
+      // add accent class
+      const border = accentFor(title);
+      border.split(' ').forEach(cls => card.classList.add(cls));
+
+      const a = document.createElement('a');
+      a.href = `#${id}`;
+      a.className = 'shrink-0 rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1 hover:bg-slate-100 dark:hover:bg-slate-800';
+      a.textContent = title;
+      toc.appendChild(a);
+    });
+  };
+
+  const upgradeTLDR = (topicEl, topicTitle) => {
+    topicEl.querySelectorAll('article').forEach(card => {
+      const cardTitle = card.querySelector('h4')?.textContent?.trim() || 'section';
+      const list = card.querySelector('.tldr-list');
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll('li'));
+      // Convert to checkboxes + persist
+      const key = storageKey(topicTitle, cardTitle);
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      items.forEach((li, idx) => {
+        const text = li.textContent;
+        const id = `${key}::${idx}`;
+        li.innerHTML = '';
+        const label = document.createElement('label');
+        label.className = 'inline-flex items-start gap-2';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'mt-1';
+        cb.id = id;
+        cb.checked = saved.includes(idx);
+        const span = document.createElement('span');
+        span.textContent = text;
+        label.appendChild(cb); label.appendChild(span);
+        li.appendChild(label);
+        cb.addEventListener('change', () => {
+          const arr = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+          if (cb.checked) arr.add(idx); else arr.delete(idx);
+          localStorage.setItem(key, JSON.stringify(Array.from(arr)));
+        });
+      });
+
+      // Line clamp with "More" toggle
+      if (items.length > clampCount) {
+        items.forEach((li, idx) => { if (idx >= clampCount) li.classList.add('hidden'); });
+        const more = document.createElement('button');
+        more.className = 'mt-2 text-xs underline';
+        more.textContent = `Show ${items.length - clampCount} more`;
+        let expanded = false;
+        more.addEventListener('click', () => {
+          expanded = !expanded;
+          items.forEach((li, idx) => { if (idx >= clampCount) li.classList.toggle('hidden', !expanded); });
+          more.textContent = expanded ? 'Show less' : `Show ${items.length - clampCount} more`;
+        });
+        list.parentElement.appendChild(more);
+      }
+    });
+  };
+
+  const wireSearch = (topicEl) => {
+    const input = topicEl.querySelector('.ln-topic-search');
+    const subcards = topicEl.querySelectorAll('article');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      subcards.forEach(card => {
+        const hay = (card.querySelector('h4')?.textContent + ' ' + card.textContent).toLowerCase();
+        card.classList.toggle('hidden', !!q && !hay.includes(q));
+      });
+    });
+  };
+
+  // Initialize per-topic enhancements
+  document.querySelectorAll('details.topic').forEach(topic => {
+    const title = topic.getAttribute('data-title') || topic.querySelector('h3')?.textContent || 'Topic';
+    buildChipsAndTags(topic);
+    buildTOC(topic, title);
+    upgradeTLDR(topic, title);
+    wireSearch(topic);
+  });
+})();
+</script>
+
+</body>
+</html>
